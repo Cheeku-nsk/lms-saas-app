@@ -5,7 +5,7 @@ import { recentSessions } from "@/constants"
 
 const Page = () => {
   return (
-    <main>
+    <main className="pb-4">
       <h1 className="text-3xl">Popular Companions</h1>
       <section className="home-section">
         <CompanionCard 
@@ -22,7 +22,7 @@ const Page = () => {
           topic="Derivatives & Integrals"
           subject="Mathematics"
           duration={30}
-          color="#ab47fa"
+          color="aqua"
         />
         <CompanionCard 
           id="789"
