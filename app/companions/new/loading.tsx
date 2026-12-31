@@ -1,5 +1,5 @@
-const Loading = () => {
-  return <div>Loading companion builder...</div>;
-};
+import RouteLoading from "@/components/RouteLoading";
 
-export default Loading;
+export default function Loading() {
+  return <RouteLoading message="Opening the companion builder..." />;
+}
