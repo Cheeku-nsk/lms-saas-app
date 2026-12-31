@@ -1,3 +1,4 @@
+import CompanionComponent from "@/components/CompanionComponent";
 import { getCompanion } from "@/lib/actions/companions.actions";
 import { getSubjectColor } from "@/lib/utils";
 import { currentUser } from "@clerk/nextjs/server";
@@ -15,9 +16,11 @@ const CompanionSession = async({params}: CompanionSessionPageProps) => {
   const user = await currentUser();
   if(!user) redirect('/sign-in');
 
-  const {name, subject, title, topic, duration} = await getCompanion(id);
+  const companion = await getCompanion(id);
 
-  if(!name) redirect('/companions')
+  const {name, subject, topic, duration} = companion
+
+  if(!companion) redirect('/companions')
 
   return (
     <main>
@@ -34,8 +37,15 @@ const CompanionSession = async({params}: CompanionSessionPageProps) => {
             <p className="text-lg">{topic}</p>
           </div>
         </div>
-        <div className="items-start text-2xl max-md:hidden">{duration} minutes</div>
+        <div className="items-start text-2xl max-md:hidden">{duration} {duration === 1 ? 'minute' : 'minutes'}</div>
       </article>
+      <CompanionComponent
+        {...companion}
+        companionId={id}
+        userName={user.firstName!}
+        userImage={user.imageUrl!}
+      />
+      {/*{name, subject, title, topic, duration} */}
     </main>
   )
 }

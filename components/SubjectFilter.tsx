@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Select,
   SelectContent,
@@ -21,7 +21,7 @@ const SubjectFilter = () => {
 
   useEffect(() => {
     let newUrl = "";
-    if (subject === "all" || " ") {
+    if (subject === "all") {
       newUrl = removeKeysFromUrlQuery({
         params: searchParams.toString(),
         keysToRemove: ["subject"],
