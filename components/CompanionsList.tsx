@@ -21,7 +21,7 @@ interface CompanionListProps {
 const CompanionsList = ({title, companions, classNames}: CompanionListProps) => {
   return (
     <article className={cn('companion-list', classNames)}>
-      <h2 className="text-3xl font-bold">Recent Sessions</h2>
+      <h2 className="text-3xl font-bold">{title}</h2>
       <Table>
         <TableHeader>
           <TableRow>
