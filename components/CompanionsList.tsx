@@ -14,8 +14,17 @@ import Link from "next/link";
 
 interface CompanionListProps {
     title: string;
-    companions?: Companion[];
+    companions?: CompanionListItem[];
     classNames?: string;
+}
+
+interface CompanionListItem {
+    id: string;
+    subject: string;
+    name: string;
+    topic: string;
+    duration: number;
+    sessionHistoryId?: string;
 }
 
 const CompanionsList = ({title, companions, classNames}: CompanionListProps) => {
@@ -31,8 +40,8 @@ const CompanionsList = ({title, companions, classNames}: CompanionListProps) => 
           </TableRow>
         </TableHeader>
         <TableBody>
-          {companions?.map(({id, subject, name, topic, duration})=>(
-            <TableRow key={id}>
+          {companions?.map(({id, sessionHistoryId, subject, name, topic, duration})=>(
+            <TableRow key={sessionHistoryId ?? id}>
                 <TableCell>
                     <Link href={`/companions/${id}`}>
                         <div className="flex items-center gap-2">
